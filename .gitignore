@@ -5,3 +5,8 @@ packages/desktop/src-tauri/target/
 packages/desktop/src-tauri/gen/
 *.save
 *.save.bak
+.idea/
+.env
+.env.*
+*.log
+.DS_Store
