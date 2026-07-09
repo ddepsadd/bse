@@ -1,0 +1,31 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - name: typecheck core
+        run: npx tsc --noEmit
+        working-directory: packages/core
+      - name: typecheck ui
+        run: npx tsc --noEmit
+        working-directory: packages/ui
+      - name: core test suite (synthetic fixture)
+        working-directory: packages/core
+        run: |
+          for t in roundtrip model property compare browser-codec escape hardening; do
+            echo "=== $t ==="
+            npx tsx test/$t.test.ts
+          done
+      - name: build web ui
+        run: npm run build -w @bse/ui

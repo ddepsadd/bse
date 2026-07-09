@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "bse main window",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:default"]
+}

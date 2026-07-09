@@ -1,0 +1,5 @@
+{
+  "name": "barotrauma-save-editor",
+  "private": true,
+  "workspaces": ["packages/*"]
+}

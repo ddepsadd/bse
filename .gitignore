@@ -1,0 +1,7 @@
+node_modules/
+dist/
+package-lock.json
+packages/desktop/src-tauri/target/
+packages/desktop/src-tauri/gen/
+*.save
+*.save.bak
